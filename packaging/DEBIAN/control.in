@@ -1,0 +1,14 @@
+Package: cpz-hdmi-cast
+Version: @VERSION@
+Section: utils
+Priority: optional
+Architecture: @ARCH@
+Maintainer: kanitawa <26862256+kanitawa@users.noreply.github.com>
+Depends: libc6, libsdl2-2.0-0, iproute2, systemd
+Installed-Size: @INSTALLED_SIZE@
+Homepage: https://github.com/kanitawa/CpZ_HDMI_Cast
+Description: Mirror M5Stack CardputerZero built-in LCD to HDMI output
+ Mirrors the M5Stack CardputerZero internal LCD framebuffer (/dev/fb_lcd)
+ to an external HDMI display over Wayland (SDL2 OpenGL ES 2.0) while
+ preserving the normal HDMI desktop environment. Includes a minimal
+ APPLaunch terminal TUI to switch mirroring ON/OFF directly from the device.

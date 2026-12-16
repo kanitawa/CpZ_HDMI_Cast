@@ -4,7 +4,7 @@ After=graphical-session.target
 
 [Service]
 Type=simple
-ExecStart=/usr/local/bin/cpz-hdmi-cast-launch
+ExecStart=/usr/bin/cpz-hdmi-cast-launch
 Restart=no
 KillMode=mixed
 TimeoutStopSec=5

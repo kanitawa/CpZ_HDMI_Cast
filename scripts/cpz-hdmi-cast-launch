@@ -1,7 +1,14 @@
 #!/bin/sh
 set -eu
 
-BIN="/usr/local/bin/cpz-hdmi-cast"
+if [ -n "${CPZ_HDMI_CAST_BIN:-}" ]; then
+    BIN="$CPZ_HDMI_CAST_BIN"
+elif [ -x "/usr/bin/cpz-hdmi-cast" ]; then
+    BIN="/usr/bin/cpz-hdmi-cast"
+else
+    BIN="/usr/local/bin/cpz-hdmi-cast"
+fi
+
 export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
 
 is_wayland_listening() {

@@ -1,6 +1,8 @@
 cpz-hdmi-cast
 cpz-hdmi-cast-tui
 *.o
+*.deb
 build/
+dist/
 .DS_Store
 Thumbs.db

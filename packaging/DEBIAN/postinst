@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+
+reload_user_systemd() {
+    for rdir in /run/user/*; do
+        [ -d "$rdir" ] || continue
+        uid="$(basename "$rdir")"
+        case "$uid" in
+            *[!0-9]*|"") continue ;;
+        esac
+        if [ "$uid" -lt 1000 ]; then
+            continue
+        fi
+        uname="$(getent passwd "$uid" | cut -d: -f1 || true)"
+        [ -n "$uname" ] || continue
+        if [ -S "$rdir/bus" ]; then
+            runuser -u "$uname" -- env \
+                XDG_RUNTIME_DIR="$rdir" \
+                DBUS_SESSION_BUS_ADDRESS="unix:path=$rdir/bus" \
+                systemctl --user daemon-reload >/dev/null 2>&1 || true
+        fi
+    done
+}
+
+case "$1" in
+    configure)
+        reload_user_systemd
+        ;;
+esac
+
+exit 0

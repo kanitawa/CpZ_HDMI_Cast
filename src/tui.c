@@ -20,7 +20,7 @@
 
 #define TERM_WIDTH 45
 #define SERVICE_NAME "cpz-hdmi-cast.service"
-#define DEFAULT_TUI_BIN "/usr/local/bin/cpz-hdmi-cast-tui"
+#define DEFAULT_TUI_BIN "/usr/bin/cpz-hdmi-cast-tui"
 #define INTERNAL_KBD_NAME "tca8418c"
 
 /* ANSI styles matching raspi-config / ExtKB built-in terminal (45x10) */
