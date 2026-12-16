@@ -311,6 +311,7 @@ int main(int argc, char **argv) {
 
     bool first_frame = true;
     bool need_redraw = true;
+    bool display_disconnected = false;
     int last_out_w = 0;
     int last_out_h = 0;
     const int64_t frame_interval_ns = 1000000000LL / (int64_t)fps;
@@ -338,6 +339,7 @@ int main(int argc, char **argv) {
                     if (ev.display.event == SDL_DISPLAYEVENT_DISCONNECTED) {
                         if (SDL_GetNumVideoDisplays() <= 0) {
                             fprintf(stderr, "cpz-hdmi-cast: display disconnected; exiting\n");
+                            display_disconnected = true;
                             g_stop = 1;
                         } else {
                             need_redraw = true;
@@ -408,13 +410,18 @@ int main(int argc, char **argv) {
     }
 
     fprintf(stderr, "cpz-hdmi-cast: shutting down cleanly\n");
+    fflush(stderr);
     free(curr_buf);
     free(prev_buf);
+    munmap(fb_map, map_len);
+    close(fb_fd);
+    if (display_disconnected) {
+        /* Avoid SDL2/Mesa EGL teardown SIGSEGV after wl_output removal */
+        _exit(0);
+    }
     SDL_DestroyTexture(texture);
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     SDL_Quit();
-    munmap(fb_map, map_len);
-    close(fb_fd);
     return 0;
 }
