@@ -1,0 +1,53 @@
+#!/bin/sh
+set -eu
+
+BIN="/usr/local/bin/cpz-hdmi-cast"
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+
+is_wayland_listening() {
+    cand="$1"
+    [ -n "$cand" ] || return 1
+    sock="${XDG_RUNTIME_DIR}/${cand}"
+    [ -S "$sock" ] || return 1
+    ss -xlH 2>/dev/null | awk -v target="$sock" '$5 == target { found = 1 } END { exit(found ? 0 : 1) }'
+}
+
+pick_wayland_display() {
+    # 1. Prefer inherited WAYLAND_DISPLAY if listening
+    if [ -n "${WAYLAND_DISPLAY:-}" ] && is_wayland_listening "$WAYLAND_DISPLAY"; then
+        printf '%s\n' "$WAYLAND_DISPLAY"
+        return 0
+    fi
+
+    # 2. Check systemd user environment
+    if command -v systemctl >/dev/null 2>&1; then
+        sys_wd="$(systemctl --user show-environment 2>/dev/null | sed -n 's/^WAYLAND_DISPLAY=//p' | head -n 1 || true)"
+        if [ -n "$sys_wd" ] && is_wayland_listening "$sys_wd"; then
+            printf '%s\n' "$sys_wd"
+            return 0
+        fi
+    fi
+
+    # 3. Dynamically probe $XDG_RUNTIME_DIR/wayland-*
+    for sock in "${XDG_RUNTIME_DIR}"/wayland-*; do
+        [ -S "$sock" ] || continue
+        name="$(basename "$sock")"
+        if is_wayland_listening "$name"; then
+            printf '%s\n' "$name"
+            return 0
+        fi
+    done
+
+    return 1
+}
+
+if ! RESOLVED_WD="$(pick_wayland_display)"; then
+    echo "cpz-hdmi-cast-launch: no active Wayland compositor socket found in ${XDG_RUNTIME_DIR}; exiting cleanly" >&2
+    exit 0
+fi
+
+export WAYLAND_DISPLAY="$RESOLVED_WD"
+export SDL_VIDEODRIVER="wayland"
+
+echo "cpz-hdmi-cast-launch: using WAYLAND_DISPLAY=${WAYLAND_DISPLAY} (XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR})" >&2
+exec "$BIN" "$@"

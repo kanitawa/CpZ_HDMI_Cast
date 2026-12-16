@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <!-- Top: HDMI plug (sibling style to extkb_100.png) -->
+  <!-- Metallic HDMI trapezoid connector tip -->
+  <path d="M 38 6 L 62 6 L 62 14 L 58 18 L 42 18 L 38 14 Z" fill="#C4D1DF"/>
+  <!-- Connector contact bar -->
+  <rect x="43" y="9.5" width="14" height="3.5" rx="1.5" fill="#243042"/>
+  <!-- Plug grip housing (muted amber) -->
+  <rect x="37" y="16" width="26" height="16" rx="5" fill="#D99B26"/>
+  <rect x="43" y="21" width="14" height="2.4" rx="1.2" fill="#9E6E14"/>
+  <rect x="43" y="25.8" width="14" height="2.4" rx="1.2" fill="#9E6E14"/>
+  <!-- Cable neck -->
+  <rect x="46.5" y="32" width="7" height="12" rx="2" fill="#8C99A8"/>
+
+  <!-- Bottom: Display frame -->
+  <rect x="10" y="40" width="80" height="50" rx="12" fill="#3B9AB2"/>
+  <rect x="17" y="47" width="66" height="36" rx="7" fill="#17202E"/>
+  <!-- Inside display: Source mini LCD -> arrow -> external screen edge -->
+  <rect x="23" y="55" width="24" height="20" rx="4" fill="#283A50" stroke="#DCEAF2" stroke-width="2.6"/>
+  <rect x="27.5" y="60" width="11" height="3" rx="1.5" fill="#8BC9D9"/>
+  <path d="M 53 65 L 69 65 M 63.5 59.5 L 69 65 L 63.5 70.5" fill="none" stroke="#E0A43B" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="74" y="54" width="3.5" height="22" rx="1.75" fill="#7AC0D2"/>
+</svg>

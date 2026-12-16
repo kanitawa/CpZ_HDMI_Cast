@@ -1,0 +1,6 @@
+cpz-hdmi-cast
+cpz-hdmi-cast-tui
+*.o
+build/
+.DS_Store
+Thumbs.db

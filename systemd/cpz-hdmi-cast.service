@@ -1,0 +1,12 @@
+[Unit]
+Description=CardputerZero LCD to HDMI Mirroring (HDMI Cast)
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/cpz-hdmi-cast-launch
+Restart=no
+KillMode=mixed
+TimeoutStopSec=5
+StandardOutput=journal
+StandardError=journal
