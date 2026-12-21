@@ -33,7 +33,7 @@ Wayland（`1920×1080` 全画面、RGB565 テクスチャ、上限 30 fps、静�
 - Wayland コンポジタ（`labwc`）側で合成同期が行われるため、SDL2 側の `SDL_RENDERER_PRESENTVSYNC` を無効化すると初期化時間が大幅に短縮され、連続操作時の追従も 30 fps に達する。
 - `opengles2` は `opengl` に比べ 1 フレーム描画の CPU 時間が約 33% 軽く、ピークメモリも小さいことから、本実装では `opengles2`（`vsync=0`）を優先採用している。
 
-### 2.3 HDMI 抜去（ホットアンブラグ）時の EGL 破棄 `SIGSEGV` 回避
+### 2.3 HDMI 抜去（ホットアンプラグ）時の EGL 破棄 `SIGSEGV` 回避
 - ミラーリング稼働中に HDMI ケーブルを抜去すると、DRM 出力は `disconnected`、`wlr-randr` 上は `NOOP-1 (Enabled: no)` へ遷移し、SDL2 へ `SDL_DISPLAYEVENT_DISCONNECTED` が通知される。
 - この時点で `SDL_GetNumVideoDisplays() <= 0` を検知して終了する際、通常の後片付け（`SDL_DestroyRenderer` / `SDL_DestroyWindow` / `SDL_Quit`）を実行すると、消滅済みの `wl_output` に紐づく Mesa EGL / Wayland サーフェス破棄経路で `SIGSEGV`（`status=11`）が発生することを確認した。
 - 対策として、`display_disconnected` による終了経路では `free`・`munmap`・`close`・`fflush(stderr)` 後に `_exit(0)` で終了する実装とした。これにより抜去時も `Result=success`・`ExecMainStatus=0` で終了することを確認済みである。
