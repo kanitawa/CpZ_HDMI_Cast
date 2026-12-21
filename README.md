@@ -12,7 +12,7 @@ HDMI 接続時に通常の Wayland デスクトップ環境が表示される標
 - **低負荷動作**：C 言語および SDL2（OpenGL ES 2.0 / Broadcom VC4 V3D ハードウェア描画）で実装しており、フレーム変化がない場合は再描画をスキップする（静止時 CPU 約 1%、上限 30 fps）。
 - **ニアレストネイバー拡大**：320×170 の内蔵 LCD 出力をアスペクト比維持・黒帯付きでドット鮮明に拡大描画する。
 - **本体のみで完結する操作**：APPLaunch の `HDMI Cast` から最小構成の TUI（`HDMI out : < ON > < OFF >`）を開き、`Z` / `C`（または矢印キー）と `Enter`、`Esc` だけで操作できる。SSH や外部キーボードは不要である。
-- **安全なプロセス分離**：ミラーリング本体を `systemd` ユーザーサービス（`cpz-hdmi-cast.service`）として実行し、APPLaunch のプロセスグループ管理から分離している。
+- **安全なプロセス分離**：ミラーリング本体を `systemd-run --user` による transient ユーザーサービス（`cpz-hdmi-cast.service`）として実行し、APPLaunch のプロセスグループ管理から分離している。
 
 ---
 
@@ -25,12 +25,18 @@ HDMI 接続時に通常の Wayland デスクトップ環境が表示される標
 
 ---
 
-## インストール（`.deb` パッケージ）
+## インストール
+
+### CardputerZero AppStore（推奨）
+
+CardputerZero 本体の AppStore アプリから **`HDMI Cast`**（または共有コード **`HDMC`**）を検索してインストールする。
+
+### `.deb` パッケージの手動インストール
 
 GitHub Releases から `cpz-hdmi-cast_<version>_arm64.deb` を取得し、CardputerZero 上で以下を実行する。
 
 ```sh
-sudo apt-get install ./cpz-hdmi-cast_0.1.0_arm64.deb
+sudo apt-get install ./cpz-hdmi-cast_0.1.1_arm64.deb
 ```
 
 導入後、APPLaunch のカルーセル上に `HDMI Cast` アイコンが表示される。
@@ -50,14 +56,14 @@ sudo apt-get install ./cpz-hdmi-cast_0.1.0_arm64.deb
 4. ミラーリング稼働中は、APPLaunch 上で他アプリを起動・操作してもそのまま投影が継続する。
 
 ### CLI からの操作（任意）
-SSH や端末から直接制御する場合は、以下のコマンドが利用できる。
+SSH や端末から直接制御する場合は、以下のコマンドが利用できる。なお、ミラーリング本体は `systemd-run --user` による transient サービスとして起動されるため、起動時は `cpz-hdmi-cast-toggle` を使用する（`systemctl --user start cpz-hdmi-cast.service` は利用できない）。
 
 ```sh
-# 状態の ON / OFF トグル
+# 状態の ON / OFF トグル（起動・停止）
 cpz-hdmi-cast-toggle
 
-# systemd ユーザーサービスでの直接制御・ログ確認
-systemctl --user start cpz-hdmi-cast.service
+# 状態確認・停止・ログ確認
+systemctl --user is-active cpz-hdmi-cast.service
 systemctl --user stop cpz-hdmi-cast.service
 journalctl --user -u cpz-hdmi-cast.service -n 30 --no-pager
 ```

@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-VERSION="${VERSION:-0.1.0}"
+VERSION="${VERSION:-0.1.1}"
 ARCH="${ARCH:-$(dpkg --print-architecture)}"
 PKG_NAME="cpz-hdmi-cast"
 ROOT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
@@ -37,9 +37,7 @@ sed \
     packaging/DEBIAN/control.in > "${STAGE_DIR}/DEBIAN/control"
 chmod 0644 "${STAGE_DIR}/DEBIAN/control"
 
-for script in postinst prerm postrm; do
-    install -m 0755 "packaging/DEBIAN/${script}" "${STAGE_DIR}/DEBIAN/${script}"
-done
+install -m 0755 "packaging/DEBIAN/prerm" "${STAGE_DIR}/DEBIAN/prerm"
 
 (
     cd "$STAGE_DIR"

@@ -3,6 +3,6 @@ Type=Application
 Name=HDMI Cast
 Comment=Mirror CardputerZero LCD to HDMI display
 Exec=/usr/bin/cpz-hdmi-cast-tui
-Icon=share/images/hdmi_cast_100.png
+Icon=share/images/cpz_hdmi_cast_100.png
 Terminal=true
 StartupNotify=false

@@ -19,7 +19,9 @@
 #include <unistd.h>
 
 #define TERM_WIDTH 45
+#define UNIT_NAME "cpz-hdmi-cast"
 #define SERVICE_NAME "cpz-hdmi-cast.service"
+#define LAUNCH_BIN "/usr/bin/cpz-hdmi-cast-launch"
 #define DEFAULT_TUI_BIN "/usr/bin/cpz-hdmi-cast-tui"
 #define INTERNAL_KBD_NAME "tca8418c"
 
@@ -312,6 +314,28 @@ static int run_systemctl_user(const char *action, const char *extra_flag) {
     return run_cmd_quiet(argv);
 }
 
+static int start_cast_service(void) {
+    (void)run_systemctl_user("reset-failed", NULL);
+    char *const argv[] = {
+        "systemd-run",
+        "--user",
+        "--unit=" UNIT_NAME,
+        "--quiet",
+        "--no-block",
+        "--collect",
+        "--description=CardputerZero LCD to HDMI Mirroring (HDMI Cast)",
+        "--property=After=graphical-session.target",
+        "--property=Restart=no",
+        "--property=KillMode=mixed",
+        "--property=TimeoutStopSec=5",
+        "--property=StandardOutput=journal",
+        "--property=StandardError=journal",
+        (char *)LAUNCH_BIN,
+        NULL
+    };
+    return run_cmd_quiet(argv);
+}
+
 static bool is_cast_active(void) {
     return run_systemctl_user("is-active", "--quiet") == 0;
 }
@@ -548,7 +572,7 @@ int main(int argc, char **argv) {
                     msg_kind = MSG_INFO;
                 } else {
                     render_screen(selected, "Starting...", MSG_INFO);
-                    int rc = run_systemctl_user("start", NULL);
+                    int rc = start_cast_service();
                     sleep_ms(350); /* detect immediate exit when Wayland is unavailable */
                     active = is_cast_active();
                     if (rc == 0 && active) {

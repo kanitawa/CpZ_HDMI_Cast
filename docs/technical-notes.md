@@ -47,9 +47,11 @@ Wayland（`1920×1080` 全画面、RGB565 テクスチャ、上限 30 fps、静�
 
 ## 3. APPLaunch 統合に関する固有知見
 
-### 3.1 プロセスグループ終了管理からの分離
+### 3.1 プロセスグループ終了管理からの分離と transient ユーザーサービス化
 - `M5CardputerZero-APPLaunch` は外部アプリに対してプロセスグループ単位の終了管理（`killpg` / `waitpid`）を行う。
 - ミラーリング本体を単純なバックグラウンド起動にするとランチャー復帰時の掃除対象となるため、`systemd` ユーザーサービス（`cpz-hdmi-cast.service`）として完全に別プロセスグループへ分離している。
+- 初期版（`0.1.0`）では `/usr/lib/systemd/user/cpz-hdmi-cast.service` を `.deb` パッケージに同梱していたが、CardputerZero 公式ストアのインストールパス検証（`CardputerZero/packages` の `install_path_policy.py`）では `lib/systemd/system/` および `usr/lib/systemd/system/` のみがシステムサービス用として許可されており、`usr/lib/systemd/user/` は非許可パスとして拒否される仕様である。
+- これに対応するため、`0.1.1` 以降はユニットファイルの同梱（および `postinst` / `postrm` での `daemon-reload`）を廃止し、`src/tui.c` および `scripts/cpz-hdmi-cast-toggle` から `systemd-run --user --unit=cpz-hdmi-cast --quiet --no-block --collect` により transient ユニットとして起動する方式へ移行した。また、前回異常終了時のユニット残留による衝突を防ぐため、起動直前に `systemctl --user reset-failed cpz-hdmi-cast.service` を実行している。停止・状態確認・ログ参照（`systemctl --user stop` / `is-active`、`journalctl --user -u cpz-hdmi-cast.service`）およびアンインストール時の `prerm` 停止処理は従来と同一のユニット名で継続動作する。
 
 ### 3.2 アイコンの動的書き換えに伴うカルーセル位置リセット
 - APPLaunch は `/usr/share/APPLaunch/applications` ディレクトリを `inotify`（`IN_MODIFY | IN_MOVED_FROM | IN_MOVED_TO | IN_CREATE | IN_DELETE`）で監視しており、配下のファイル変更後にホーム画面へ復帰すると `rebuild()` によるアイコン再プリロードを実行する。
