@@ -14,7 +14,7 @@
     "screenshots": [
       "screenshots/main.png"
     ],
-    "icon": "assets/hdmi_cast_256.png",
+    "icon": "assets/cpz_hdmi_cast_256.png",
     "license": "MIT",
     "source_repo": "https://github.com/kanitawa/CpZ_HDMI_Cast",
     "author": {
