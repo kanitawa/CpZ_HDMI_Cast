@@ -1,3 +1,19 @@
+<table>
+  <tr>
+    <td width="128" align="center" valign="middle">
+      <a href="https://cardputer.cc/#/apps/HDMC">
+        <img src="assets/cpz_hdmi_cast_256.png" alt="HDMI Cast icon" width="108" height="108">
+      </a>
+    </td>
+    <td valign="middle">
+      <sub>システム / メディア（System Tools / Media）</sub><br>
+      <a href="https://cardputer.cc/#/apps/HDMC"><strong>HDMI Cast</strong></a>（<code>cpz-hdmi-cast</code>）<br>
+      内蔵 320×170 LCD を外部 HDMI ディスプレイへ全画面ミラーリング<br>
+      <a href="https://cardputer.cc/#/apps/HDMC">CardputerZero AppStore（共有コード: HDMC）↗</a>
+    </td>
+  </tr>
+</table>
+
 # CpZ_HDMI_Cast (`cpz-hdmi-cast`)
 
 M5Stack CardputerZero の内蔵 LCD（320×170）の表示内容を、外部 HDMI ディスプレイまたはプロジェクターへ全画面ミラーリング出力するアプリケーションである。
@@ -30,6 +46,8 @@ HDMI 接続時に通常の Wayland デスクトップ環境が表示される標
 ### CardputerZero AppStore（推奨）
 
 CardputerZero 本体の AppStore アプリから **`HDMI Cast`**（または共有コード **`HDMC`**）を検索してインストールする。
+
+- ストアページ：[CardputerZero AppStore — HDMI Cast (`HDMC`)](https://cardputer.cc/#/apps/HDMC)
 
 ### `.deb` パッケージの手動インストール
 
